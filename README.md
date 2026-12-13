@@ -1,7 +1,7 @@
 # 🛡️ Webin MCP Guard — CLI & GitHub Action
 
 > **Try Instantly in Browser (0 bytes uploaded):** [Free 100% Browser-Local AI Config Security & Token Scanner](https://webinstudio-plugins.github.io/webin-studio-products/scanner.html)  
-> **Save 44% (Best Value):** [Complete 3-in-1 AI Security Suite Lifetime Bundle (\ once — unlocks MCP Guard + AgentRules Guard + AI Ignore Guard)](https://buy.polar.sh/polar_cl_wFPg8AlTCi75rNNyMqmluSwyBOwpLeiTmMN6o0oCPlp)
+> **Save 44% (Best Value):** [Complete 3-in-1 AI Security Suite Lifetime Bundle ($49 once — unlocks MCP Guard + AgentRules Guard + AI Ignore Guard)](https://buy.polar.sh/polar_cl_wFPg8AlTCi75rNNyMqmluSwyBOwpLeiTmMN6o0oCPlp)
 
 **Zero-dependency security scanner, secret redactor, SARIF 2.1.0 exporter & LLM token-bloat FinOps auditor for Model Context Protocol (MCP) configs.**
 
