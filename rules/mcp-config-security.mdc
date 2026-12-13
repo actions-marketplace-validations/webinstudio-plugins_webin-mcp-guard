@@ -1,0 +1,10 @@
+---
+description: "Prevent hardcoded secrets, unpinned supply-chain commands, and LLM token bloat in mcp.json / .mcp.json files."
+globs: ["**/mcp.json", "**/.mcp.json", "**/.cursor/mcp.json", "**/claude_desktop_config.json"]
+alwaysApply: false
+---
+# MCP Configuration Security Rule
+- Never commit literal API keys, tokens, or passwords inside MCP server `env` or `headers` blocks. Use `${env:ENV_VAR}` (Cursor) or `${ENV_VAR}` (Claude Code).
+- Avoid unpinned `npx -y <pkg>@latest` or arbitrary remote script URLs; pin explicit versions or verified remote HTTPS MCP endpoints.
+- Avoid mounting `/` or `$HOME` to filesystem MCP servers; restrict paths to the workspace root.
+- Run `npx github:webinstudio-plugins/webin-mcp-guard` (or the VS Code/Cursor Webin MCP Guard extension) before committing MCP changes.
