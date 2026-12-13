@@ -1,0 +1,53 @@
+name: 'Webin MCP Guard — MCP Config Security & Token Audit'
+author: 'Webin Studio'
+description: 'Zero-dependency MCP config security scanner, hardcoded secret detector, SARIF 2.1.0 exporter & LLM token bloat auditor for VS Code, Cursor, Claude & Windsurf.'
+
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  path:
+    description: 'Directory or MCP configuration file path to scan'
+    required: false
+    default: '.'
+  fail-on:
+    description: 'Fail the check when findings meet or exceed this severity (critical, high, medium, low, none)'
+    required: false
+    default: 'high'
+  sarif-file:
+    description: 'File path to write SARIF 2.1.0 alerts for GitHub Code Scanning (leave empty to skip)'
+    required: false
+    default: 'mcp-guard.sarif'
+  comment-pr:
+    description: 'Post or update a formatted Markdown security & token cost audit table on pull requests'
+    required: false
+    default: 'true'
+  github-token:
+    description: 'GitHub token used to post pull request comments when comment-pr is true'
+    required: false
+    default: '${{ github.token }}'
+  token-threshold:
+    description: 'Estimated per-turn MCP tool-schema token threshold before raising MCP-FIN-009'
+    required: false
+    default: '15000'
+  max-servers:
+    description: 'Maximum active MCP servers per config before raising MCP-FIN-009'
+    required: false
+    default: '4'
+
+outputs:
+  score:
+    description: 'Overall MCP security & hygiene score (0-100)'
+  grade:
+    description: 'Security letter grade (A-F)'
+  findings-count:
+    description: 'Total number of security and FinOps findings detected'
+  critical-count:
+    description: 'Number of critical-severity findings detected'
+  estimated-tokens:
+    description: 'Estimated LLM context-window tokens injected per turn across active MCP servers'
+
+runs:
+  using: 'node20'
+  main: 'src/github_action.mjs'

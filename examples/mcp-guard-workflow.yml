@@ -1,0 +1,42 @@
+name: MCP Config Security & Token Audit
+
+on:
+  pull_request:
+    paths:
+      - '**/mcp.json'
+      - '**/.mcp.json'
+      - '**/mcp-config.json'
+      - '**/mcp_config.json'
+      - '**/claude_desktop_config.json'
+      - '.github/workflows/mcp-guard.yml'
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+  pull-requests: write
+
+jobs:
+  mcp-guard:
+    name: Webin MCP Guard Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Webin MCP Guard
+        id: mcp_guard
+        uses: webinstudio-plugins/webin-mcp-guard@v1
+        with:
+          path: '.'
+          fail-on: 'high'
+          sarif-file: 'mcp-guard.sarif'
+          comment-pr: 'true'
+
+      - name: Upload SARIF to GitHub Code Scanning
+        if: always() && hashFiles('mcp-guard.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: 'mcp-guard.sarif'
+          category: 'webin-mcp-guard'

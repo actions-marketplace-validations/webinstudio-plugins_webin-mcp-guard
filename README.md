@@ -1,76 +1,148 @@
-# Webin MCP Guard — AI Config Validator, Secret Scanner & Token Cost Estimator
+# 🛡️ Webin MCP Guard — CLI & GitHub Action
 
-**Stop leaking hardcoded API keys in `mcp.json` and burning `$40–$300/mo` in hidden MCP tool-schema token bloat.**
+**Zero-dependency security scanner, secret redactor, SARIF 2.1.0 exporter & LLM token-bloat FinOps auditor for Model Context Protocol (MCP) configs.**
 
-Every Model Context Protocol (MCP) server you attach to **VS Code, Cursor, Claude Desktop, Windsurf, or GitHub Copilot** injects hundreds or thousands of schema tokens into **every single agent turn** — and one stray hardcoded `sk-...` or `ghp_...` token in `mcp.json` can expose your workspace in seconds.
+[![VS Code Marketplace](https://img.shields.io/badge/VS%20Code%20%2F%20Cursor-Webin%20MCP%20Guard-007ACC?logo=visualstudiocode&logoColor=white)](https://marketplace.visualstudio.com/items?itemName=webin-studio.webin-mcp-guard)
+[![GitHub Action](https://img.shields.io/badge/GitHub%20Action-Zero%20Deps%20Node%2020-2088FF?logo=githubactions&logoColor=white)](#5-line-github-action-ci-gate--pr-comments)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](#)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Lifetime Pro](https://img.shields.io/badge/Pro%20Team%20License-%2429%20one--time-8B5CF6)](https://buy.polar.sh/polar_cl_F4OL9JsOeBCUx5C12rX39E6rtABakB5QuoEPn0oB9b0)
 
-**Webin MCP Guard** scans your workspace automatically the moment you open it, surfaces instant security + monthly cost metrics right in your Status Bar (`MCP Guard: 2 issues · ~$38/mo`), and includes an automatic **Zero-Card 14-Day Free Pro Trial** on install.
+One leaked `sk-...` or `ghp_...` key in `.cursor/mcp.json`, one unpinned `npx -y` supply-chain command, or 6 bloated MCP servers injecting **18,000+ tool-schema tokens on every LLM turn** can expose credentials and burn `$40–$300/mo` per developer.
 
-> **[Buy Lifetime Pro ($29 via Polar.sh)](https://buy.polar.sh/polar_cl_F4OL9JsOeBCUx5C12rX39E6rtABakB5QuoEPn0oB9b0)** · **$29 one-time (Lifetime Pro — no subscription)** · [Product Portal & Docs](https://webinstudio-plugins.github.io/webin-studio-products/#mcp-guard)
-
----
-
-## See It in Action
-
-### 1. Real-Time Diagnostics, Secret Scanner & 1-Click `${env:VAR}` Quick Fixes
-Catch hardcoded OpenAI, Anthropic, Gemini, GitHub, Slack, AWS, Stripe, and Bearer credentials, broken script/command paths, missing `.env` references, and invalid JSON-RPC `2.0` schemas before you commit.
-
-![MCP Guard Real-Time Diagnostics & Hardcoded Secret Scanner](https://webinstudio-plugins.github.io/webin-studio-products/assets/vscode_mcp_guard_promo_1_diagnostics.png)
-
-### 2. Multi-Model LLM Token Cost & FinOps Matrix
-Click the Status Bar metric (`MCP Guard: 2 issues · ~$38/mo` or `MCP Guard: Clean`) to open the full Token Cost & Security Report across **Claude Sonnet 4.5, Claude Opus 4.5, GPT-5, GPT-4.1, Gemini 2.5 Pro, and Gemini 2.5 Flash**.
-
-![MCP Guard Multi-Model LLM Token Cost & FinOps Matrix](https://webinstudio-plugins.github.io/webin-studio-products/assets/vscode_mcp_guard_promo_2_cost_matrix.png)
+**Webin MCP Guard** scans every MCP config across your repo in **<150ms** with **zero runtime dependencies** (pure Node 20+ ESM) — locally via `npx`, automatically on PRs via GitHub Actions, and live inside VS Code & Cursor.
 
 ---
 
-## Instant "Aha Moment" — Zero Configuration Needed
+## ⚡ 1-Line Quickstart (`npx`)
 
-1. **Install & Open Any Repo**: Automatically detects `.vscode/mcp.json`, `.cursor/mcp.json`, `.windsurf/mcp.json`, `.copilot/mcp-config.json`, `claude_desktop_config.json`, `mcp.json`, OpenAPI 3.x agent specs, and MCP JSON-RPC tool manifests.
-2. **Live Status Bar Metric**: Immediately displays real-time risk and monthly FinOps spend (e.g. `MCP Guard: 2 issues · ~$38/mo` or `MCP Guard: Clean`). Click to launch the full interactive report.
-3. **1-Click Hardcoded Secret Quick Fix**: Replaces raw secrets inside `env` and `headers` with safe `${env:VAR}` interpolation in a single click.
-4. **Zero-Card 14-Day Pro Trial**: All Pro features unlock automatically on first install — no account, no credit card, no friction.
+```bash
+npx webin-mcp-guard .
+```
 
----
+Auto-fix hardcoded secrets to `${ENV_VAR}` and safely generate `.env.example` (never prints or writes real secrets):
 
-## Free vs. 14-Day Free Trial vs. Lifetime Pro (`$29` One-Time)
+```bash
+npx webin-mcp-guard . --fix
+```
 
-| Feature | Free (Forever) | 14-Day Free Trial (Zero Card) | Lifetime Pro (`$29` One-Time) |
-| :--- | :---: | :---: | :---: |
-| Real-time JSON & MCP schema diagnostics | Included | Included | **Included** |
-| Hardcoded API secret scanner + 1-Click Quick Fix | Included | Included | **Included** |
-| Auto-scan Status Bar metric (`issues · ~$X/mo`) | Included | Included | **Included** |
-| Single-model token & monthly cost estimate | Included | Included | **Included** |
-| Full **6-Model LLM Cost & FinOps Matrix** (Claude, GPT-5, Gemini) | 1 Model Preview | **Unlocked** | **Unlimited Forever** |
-| Deep local binary & script path verification (`node ./missing.js`) | — | **Unlocked** | **Included Forever** |
-| Cross-file duplicate server & tool collision audit | — | **Unlocked** | **Included Forever** |
-| Exportable **Markdown & JSON FinOps Audit Reports** for PRs | — | **Unlocked** | **Included Forever** |
-| Price | `$0` | `$0` for 14 days | **`$29` one-time (no subscription)** |
+Gate CI/CD pipelines & export **SARIF 2.1.0** for GitHub Security / Code Scanning:
 
-### Unlock Lifetime Pro — Pay Once, Own Forever
-
-- **[Buy Lifetime Pro ($29 via Polar.sh)](https://buy.polar.sh/polar_cl_F4OL9JsOeBCUx5C12rX39E6rtABakB5QuoEPn0oB9b0)** — **$29 one-time (Lifetime Pro — no subscription)**, instant license key delivery via Polar.sh Merchant of Record (global tax/VAT & invoices handled automatically).
-- Activate anytime via Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) → **`MCP Guard: Activate Pro License Key`**.
+```bash
+npx webin-mcp-guard . --fail-on high --sarif mcp-guard.sarif
+```
 
 ---
 
-## Key Commands
+## 🤖 5-Line GitHub Action (CI Gate + PR Comments + SARIF)
 
-- `MCP Guard: Open Token Cost & Security Report` — Open the interactive Multi-Model Cost Matrix & Security Diagnostics dashboard.
-- `MCP Guard: Audit Workspace Configs` — Run a full workspace scan across all MCP & OpenAPI configs.
-- `MCP Guard: Export FinOps Audit Report (Pro)` — Export Markdown (`.md`) or JSON (`.json`) audit reports for team reviews and PRs.
-- `MCP Guard: Start 14-Day Free Pro Trial` — Check or start your zero-card 14-day Pro trial.
-- `Webin MCP Guard: Upgrade to Lifetime Pro ($29)` — Open the live Polar.sh checkout directly.
-- `MCP Guard: Activate Pro License Key` — Activate your Polar.sh license key (`WEBIN_MCP_...`) with 7-day offline grace support.
+Drop this into `.github/workflows/mcp-guard.yml` (see full template in [`examples/mcp-guard-workflow.yml`](./examples/mcp-guard-workflow.yml)):
+
+```yaml
+- uses: webinstudio-plugins/webin-mcp-guard@v1
+  with:
+    path: '.'
+    fail-on: 'high'
+    sarif-file: 'mcp-guard.sarif'
+    comment-pr: 'true'
+```
+
+### Action Inputs & Outputs
+
+| Input | Default | Description |
+| :--- | :--- | :--- |
+| `path` | `.` | Directory or single MCP config file path to scan |
+| `fail-on` | `high` | Fail check on findings ≥ severity (`critical`, `high`, `medium`, `low`, `none`) |
+| `sarif-file` | `mcp-guard.sarif` | Output path for GitHub Code Scanning SARIF 2.1.0 alerts |
+| `comment-pr` | `true` | Post/update a formatted Markdown audit table on pull requests |
+
+**Outputs:** `score` (`0–100`), `grade` (`A–F`), `findings-count`, `critical-count`, `estimated-tokens`.
 
 ---
 
-## Privacy & Zero Telemetry
+## 🖥️ Example Terminal Output
 
-All JSON parsing, schema validation, secret scanning, `.env` key resolution, and token estimation run **100% locally inside your editor**. Your `.env` values, source code, and MCP config contents are **never transmitted anywhere**.
+```text
+Webin MCP Guard v1.1.0 — MCP Config Security & Token FinOps Audit
+────────────────────────────────────────────────────────────────────────
+  Security Score : 18/100 (Grade F)
+  Configs Scanned: 2 file(s) · 5 active server(s) (1 disabled)
+  Findings       : 3 critical · 2 high · 3 medium · 0 low
+  Token Tax      : ~16,420 tokens/turn (Sonnet 4.5: ~$65.02/mo · GPT-5: ~$27.09/mo)
+  Scan Time      : 14ms
 
-Network requests occur **only** if you explicitly activate or re-validate a Pro license key against `api.polar.sh`.
+   CRITICAL  [MCP-SEC-001] .cursor/mcp.json:6
+    Hardcoded OpenAI API Key detected in "openai.env.OPENAI_API_KEY" (value redacted).
+    Fix: Replace with "${OPENAI_API_KEY}" and set OPENAI_API_KEY in your local .env file (or run `npx webin-mcp-guard --fix`).
+
+   CRITICAL  [MCP-SEC-003] .cursor/mcp.json:14
+    Dangerous flag "--dangerously-skip-permissions" enabled on MCP server "shell-runner".
+    Fix: Remove "--dangerously-skip-permissions" from "shell-runner" to preserve sandbox and user-approval guardrails.
+
+  HIGH [MCP-SEC-005] .vscode/mcp.json:9
+    Root filesystem mount ("/") exposed to MCP server "filesystem".
+    Fix: Scope filesystem access strictly to the project workspace directory (e.g. "./src" or "${workspaceFolder}").
+
+  MEDIUM [MCP-FIN-009] .cursor/mcp.json:1
+    Context-window token bloat in .cursor/mcp.json: 5 active MCP servers (recommended max: 4) and ~16,420 estimated schema tokens/turn (~$65.02/mo per dev on Claude Sonnet 4.5).
+    Fix: Set "disabled": true on rarely used servers or scope tools via "allowedTools" to cut per-turn LLM context tax.
+
+  Tip: Run npx webin-mcp-guard --fix to replace 2 secret(s) with ${ENV_VAR} and update .env.example.
+```
 
 ---
 
-Built by **Webin Studio** · [Product Portal](https://webinstudio-plugins.github.io/webin-studio-products/#mcp-guard) · `support@webinstudio.co.kr`
+## 🔍 What Webin MCP Guard Detects (10 High-Signal Rules)
+
+Auto-discovers `mcp.json`, `.mcp.json`, `.vscode/mcp.json`, `.cursor/mcp.json`, `.windsurf/mcp.json`, `.copilot/mcp-config.json`, `claude_desktop_config.json`, and `**/mcp.json` (ignoring `node_modules` and `.git`).
+
+| Rule ID | Severity | Check |
+| :--- | :---: | :--- |
+| `MCP-SEC-001` | 🔴 Critical | Hardcoded API keys & tokens (OpenAI `sk-`, Anthropic `sk-ant-`, GitHub `ghp_`/`github_pat_`, AWS `AKIA`, Stripe `sk_live_`, Slack `xoxb-`, Google `AIza`, Cloudflare, Bearer, Private Keys, DB passwords) — **100% redacted in all outputs** |
+| `MCP-SEC-002` | 🟠 High | High-entropy & sensitive credential strings hardcoded in `env` or `headers` |
+| `MCP-SEC-003` | 🔴 Critical | Dangerous permission-bypass flags (`--dangerously-skip-permissions`, `--no-sandbox`, `--allow-all`, `autoApprove: ["*"]`) |
+| `MCP-SEC-004` | 🔴 Critical | Command injection vectors (`curl \| sh`, `wget \| bash`, `eval`, shell interpreter metacharacters) |
+| `MCP-SEC-005` | 🟠 High | Wildcard & overly broad filesystem mounts (`/`, `~`, `C:\`, `*`, `~/.ssh`, `~/.aws`, `/etc`) |
+| `MCP-SEC-006` | 🟠 High | Unencrypted `http://` or `ws://` remote MCP server endpoints (non-localhost) |
+| `MCP-SEC-007` | 🟡 Medium | Unpinned `npx -y`, `uvx`, `bunx`, `pnpx` package execution (supply-chain risk) |
+| `MCP-GOV-008` | 🟡 Medium | Missing `disabled` / `allowedTools` / `--read-only` governance on high-privilege DB, shell & infra servers |
+| `MCP-FIN-009` | 🟡 Medium | Context-window token bloat (>4 active servers or >15,000 estimated schema tokens/turn) + 6-model LLM FinOps cost matrix |
+| `MCP-CFG-010` | 🟠 High | Invalid JSON syntax, broken MCP schema/transports, missing commands/URLs & cross-file config drift |
+
+---
+
+## 🛠️ CLI Options
+
+```text
+npx webin-mcp-guard [path] [options]
+
+  --fix                       Rewrite hardcoded secrets to ${ENV_VAR} in place & update .env.example
+  --json                      Emit machine-readable JSON audit report (score, grade, findings, token tax)
+  --markdown, --md            Emit formatted Markdown PR comment table with remediation snippets
+  --sarif <path>              Emit SARIF 2.1.0 report for GitHub Security / Code Scanning
+  --fail-on <level>           Exit code 1 on findings >= critical | high | medium | low | none
+  --token-threshold <number>  Custom per-turn token bloat threshold (default: 15000)
+  --max-servers <number>      Custom max active servers threshold (default: 4)
+  --no-color                  Disable ANSI terminal colors
+  -v, --version               Print CLI version
+  -h, --help                  Print help
+```
+
+---
+
+## 🚀 Upgrade Your Full MCP Security Stack (Webin Studio)
+
+| Tool | Best For | Link |
+| :--- | :--- | :--- |
+| **CLI & GitHub Action** (this repo) | Pre-commit, CI/CD PR gates, SARIF Code Scanning, `--fix` secret redaction | `npx webin-mcp-guard .` (MIT, Free) |
+| **VS Code & Cursor Extension** | Real-time inline diagnostics, 1-click `${env:VAR}` Quick Fixes & live Status Bar monthly cost ticker | [Install Free on VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=webin-studio.webin-mcp-guard) |
+| **Webin MCP Guard Pro Team License** | Full 6-Model FinOps Matrix (Claude Sonnet/Opus 4.5, GPT-5, Gemini 2.5), deep binary path audit & exportable team reports | [**Buy Lifetime Pro — $29 one-time (Polar.sh)**](https://buy.polar.sh/polar_cl_F4OL9JsOeBCUx5C12rX39E6rtABakB5QuoEPn0oB9b0) |
+| **Live x402 Package CVE Check** | Real-time npm/PyPI MCP server package supply-chain & CVE risk briefs | [Inspect Package Risk API](https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/package-risk-brief) |
+
+---
+
+## 🔒 Privacy & Zero Telemetry
+
+Webin MCP Guard runs **100% locally** with **zero runtime dependencies** and **zero telemetry**. Your config files, `.env` files, and secrets never leave your machine or CI runner, and raw secret values are never printed to stdout, JSON, SARIF, Markdown, or `.env.example`.
+
+Built with ❤️ by **[Webin Studio](https://webinstudio-plugins.github.io/webin-studio-products/#mcp-guard)** · `support@webinstudio.co.kr`

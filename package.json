@@ -1,0 +1,60 @@
+{
+  "name": "webin-mcp-guard",
+  "version": "1.1.0",
+  "description": "Zero-dependency MCP config security scanner, secret redactor, SARIF 2.1.0 exporter, LLM token bloat auditor & reusable GitHub Action for VS Code, Cursor, Claude & Windsurf.",
+  "type": "module",
+  "main": "./src/scanner.mjs",
+  "exports": {
+    ".": "./src/scanner.mjs",
+    "./formatters": "./src/formatters.mjs",
+    "./token-estimator": "./src/token_estimator.mjs"
+  },
+  "bin": {
+    "webin-mcp-guard": "./bin/webin-mcp-guard.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "action.yml",
+    "examples/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "scan": "node bin/webin-mcp-guard.mjs",
+    "test": "node tests/verify_cli.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "security",
+    "cursor",
+    "vscode",
+    "claude",
+    "ai-agents",
+    "finops",
+    "github-action",
+    "secret-scanner",
+    "sarif",
+    "windsurf",
+    "copilot"
+  ],
+  "author": {
+    "name": "Webin Studio",
+    "email": "support@webinstudio.co.kr",
+    "url": "https://webinstudio-plugins.github.io/webin-studio-products/#mcp-guard"
+  },
+  "homepage": "https://webinstudio-plugins.github.io/webin-studio-products/#mcp-guard",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webinstudio-plugins/webin-mcp-guard"
+  },
+  "bugs": {
+    "url": "https://github.com/webinstudio-plugins/webin-mcp-guard/issues",
+    "email": "support@webinstudio.co.kr"
+  },
+  "license": "MIT"
+}
