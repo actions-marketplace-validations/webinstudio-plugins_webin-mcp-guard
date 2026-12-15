@@ -1,6 +1,6 @@
 name: 'Webin MCP Guard — MCP Config Security & Token Audit'
 author: 'Webin Studio'
-description: 'Zero-dependency MCP config security scanner, hardcoded secret detector, SARIF 2.1.0 exporter & LLM token bloat auditor for VS Code, Cursor, Claude & Windsurf.'
+description: 'Zero-dep MCP config security scanner, secret detector, SARIF 2.1.0 & token bloat auditor for VS Code/Cursor/Claude.'
 
 branding:
   icon: 'shield'
